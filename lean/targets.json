@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-225404-951C-RognoneNicosiaSquareClusterExitTime",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $m\\ge 1$, let $Q_m=\\{0,\\ldots,m-1\\}^2$. Is it true that every connected cluster $C$ in the square lattice with $|C|=m^2$ satisfies\n\n$$\n\\tau(C)\\le \\tau(Q_m)\n$$\n\nfor every such $m$?",
+          "title": "Rognone–Nicosia conjecture on square clusters maximizing mean exit time",
+          "value": "The conjecture asks whether an axis-aligned square gives a sharp upper bound on uniform mean first exit time among all connected lattice clusters of the same size."
+        },
+        "zh": {
+          "statement": "对整数 $m\\ge 1$，令 $Q_m=\\{0,\\ldots,m-1\\}^2$。是否对每个这样的 $m$ 以及方格点阵中任意满足 $|C|=m^2$ 的连通簇 $C$，都有\n\n$$\n\\tau(C)\\le \\tau(Q_m)\n$$\n\n成立？",
+          "title": "Rognone–Nicosia 关于正方形簇使平均出界时间最大的猜想",
+          "value": "这个猜想检验在相同点数下，轴对齐正方形的平均首次出界时间是否给出所有连通格点簇的最优上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Silvia Rognone",
+          "Vincenzo Nicosia"
+        ],
+        "locator": "arXiv:2308.07880v1, § IV.F, pp. 13–14, paragraph beginning “Characterising clusters with maximal exit time at each fixed N”; the conjecture starts at the bottom of p. 13. See also the square clause following Eq. (7) on p. 14 and the first-exit convention in § IV.D, p. 9.",
+        "path": "README.md",
+        "prior_credit": "Rognone and Nicosia posed the conjecture in § IV.F. TrureTuring issue #20034 records a 121-vertex lattice-disk counterexample. The fixed Lean declaration D5.S3.StatisticalMechanics.RandomWalks.SquareClusterExitTimeRefutation.result proves the negation of the full conjecture.",
+        "revision": "2be9fcf66b2394a2c5777918116efccd14a2d797",
+        "sha256": "ad205d58a258bd263d5f93169693eac0d7aa1a07091180b74d7dab38eb10cc14"
+      },
+      "state": "preparing",
+      "target_digest": "b7305015813664a7670cb5d5798b3f464bbec2637b3c117bf9f9fcbd2c580cf4"
+    }
+  }
 }
