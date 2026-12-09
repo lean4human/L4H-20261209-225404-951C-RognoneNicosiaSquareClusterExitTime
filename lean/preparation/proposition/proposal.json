@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $m\\ge 1$, let $Q_m=\\{0,\\ldots,m-1\\}^2$. Is it true that every connected cluster $C$ in the square lattice with $|C|=m^2$ satisfies",
+      "id": "square-size",
+      "lean_fragment": "def squareClusterSquare (m : ℕ) : Finset (ℤ × ℤ) :=\n  ((range m) ×ˢ (range m)).image (fun p => ((p.1 : ℤ), (p.2 : ℤ)))\n\n/-- Squares maximize mean first exit time among connected clusters of the same size. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m → ∀ S : Finset (ℤ × ℤ),\n    S.card = m ^ 2 → squareClusterConnected S → squareClusterMeanExit S ≤ squareClusterMeanExit (squareClusterSquare m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cluster is a finite set of vertices in $\\mathbb{Z}^2$ connected by nearest-neighbour edges.",
+      "id": "connected-cluster",
+      "lean_fragment": "def squareClusterAdjacent (S : Finset (ℤ × ℤ)) (p q : ℤ × ℤ) : Prop :=\n  p ∈ S ∧ q ∈ S ∧ ∃ d : Fin 4, q = p + squareClusterStep d\n\n/-- Any two cluster vertices can be joined by steps inside the cluster. -/\ndef squareClusterConnected (S : Finset (ℤ × ℤ)) : Prop :=\n  ∀ p ∈ S, ∀ q ∈ S, Relation.ReflTransGen (squareClusterAdjacent S) p q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(X_n)_{n\\ge 0}$ be the discrete-time walk on $\\mathbb{Z}^2$ that moves to each of its four nearest neighbours with probability $1/4$.",
+      "id": "walk-law",
+      "lean_fragment": "noncomputable def squareClusterExitProb (S : Finset (ℤ × ℤ)) (p : ℤ × ℤ) (n : ℕ) : ℝ := by\n  classical\n  exact ((univ.filter (squareClusterExits S p : (Fin n → Fin 4) → Prop)).card : ℝ) / 4 ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a start at $p\\in C$, write $\\mathbb{E}_p$ for expectation and set $T_C=\\inf\\{n\\ge 0:X_n\\notin C\\}$.",
+      "id": "first-exit",
+      "lean_fragment": "def squareClusterExits (S : Finset (ℤ × ℤ)) (p : ℤ × ℤ) {n : ℕ} (w : Fin n → Fin 4) : Prop :=\n  (∀ j : Fin n, squareClusterPosition p w j ∈ S) ∧ squareClusterPosition p w n ∉ S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The mean first exit time is $\\tau(C)=|C|^{-1}\\sum_{p\\in C}\\mathbb{E}_p[T_C]$.",
+      "id": "uniform-start-mean",
+      "lean_fragment": "noncomputable def squareClusterMeanExit (S : Finset (ℤ × ℤ)) : ℝ :=\n  (∑ p ∈ S, squareClusterExpectedExit S p) / S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\tau(C)\\le \\tau(Q_m)\n$$\n\nfor every such $m$?",
+      "id": "upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m → ∀ S : Finset (ℤ × ℤ),\n    S.card = m ^ 2 → squareClusterConnected S → squareClusterMeanExit S ≤ squareClusterMeanExit (squareClusterSquare m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2be9fcf66b2394a2c5777918116efccd14a2d797",
+  "reading": {
+    "en": {
+      "contribution": "The target states the equal-cardinality comparison with a positive side length, explicit nearest-neighbour connectedness, and the uniform average of the first-exit expectation. The pinned TrureTuring declaration gives a counterexample with 121 vertices.",
+      "credit": "Silvia Rognone and Vincenzo Nicosia proposed the conjecture in arXiv:2308.07880v1, § IV.F, pp. 13–14. TrureTuring records the later disk refutation in issue #20034 and formalizes it in the cited fixed declaration.",
+      "motivation": "Mean first exit time measures how long a simple random walk stays in a connected lattice cluster. At fixed cardinality the conjecture proposes the square as a sharp upper benchmark.",
+      "statement": "For an integer $m\\ge 1$, let $Q_m=\\{0,\\ldots,m-1\\}^2$. Is it true that every connected cluster $C$ in the square lattice with $|C|=m^2$ satisfies\n\n$$\n\\tau(C)\\le \\tau(Q_m)\n$$\n\nfor every such $m$?",
+      "title": "Rognone–Nicosia conjecture on square clusters maximizing mean exit time"
+    },
+    "zh": {
+      "contribution": "冻结命题明确了正整数边长、同点数条件、最近邻连通性与起点均匀平均。TrureTuring 固定声明给出 121 点格点圆盘反例。",
+      "credit": "原猜想由 Silvia Rognone 与 Vincenzo Nicosia 在 arXiv:2308.07880v1 第 IV.F 节第 13–14 页提出。后续圆盘反例见 TrureTuring 议题 #20034，形式化否证见所引固定声明。",
+      "motivation": "平均首次出界时间衡量简单随机游走在连通格点簇中停留多久。原猜想提出同点数的正方形给出尖锐上界。",
+      "statement": "对整数 $m\\ge 1$，令 $Q_m=\\{0,\\ldots,m-1\\}^2$。是否对每个这样的 $m$ 以及方格点阵中任意满足 $|C|=m^2$ 的连通簇 $C$，都有\n\n$$\n\\tau(C)\\le \\tau(Q_m)\n$$\n\n成立？",
+      "title": "Rognone–Nicosia 关于正方形簇使平均出界时间最大的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-225404-951C-RognoneNicosiaSquareClusterExitTime",
+  "review_scope": {
+    "boundary_cases": "Positive side length makes both clusters nonempty. The single-vertex case exits at time one. For an interior start the time-zero exit event is empty.",
+    "correspondence": {
+      "conclusion": "The competitor’s uniform mean first exit time is at most that of the reference square, with equality permitted.",
+      "correspondence": "The six anchored clauses match the frozen Lean definitions and universal comparison. The first exterior visit prose after Eq. (4), the worked first-step systems for Fig. 5, and the simulation procedure in section IV.G establish the operational stopping-time convention.",
+      "definitions": "The cluster is finite and connected by unit coordinate steps, the walk chooses its four neighbours uniformly, and the mean is the uniform average over starting vertices of the expected first exit.",
+      "hypotheses": "The side length is a positive integer and the competitor is a nearest-neighbour connected finite subset of the square lattice with that square cardinality.",
+      "reviewer": "site-review-TeteQzl_7G9TRpkSXgsFalHh9H2GXJ3v00l4S07JMcw",
+      "scope": "This audit concerns the square clause and the definitions it uses. The general fixed-size maximizer classification, line minimization, rectangle formula, and simple 4-cycle criterion are separate questions.",
+      "source_statement": "The square conjecture in arXiv:2308.07880v1 § IV.F pp. 13–14 concerns maximization of the mean exit time for clusters of equal size. The frozen wording quantifies this square clause at every positive square side length."
+    },
+    "dependencies": "The target uses Mathlib finite sums, finite sets, reachability, and real infinite sums. Its first-exit law comes from counting equally weighted direction words.",
+    "domains": "Square-lattice vertices are pairs of integers, clusters are finite sets, side lengths and time indices are natural numbers, and probabilities, expectations and means are real-valued.",
+    "nonvacuity": "Every positive side length gives an admissible square. A sufficiently long straight run forces exit from any finite cluster and yields a geometric tail bound for the stopping time.",
+    "preparer": "site-publication-2be9fcf66b2394a2c5777918116efccd14a2d797",
+    "reviewer": "site-review-TeteQzl_7G9TRpkSXgsFalHh9H2GXJ3v00l4S07JMcw",
+    "source_sha256": "ad205d58a258bd263d5f93169693eac0d7aa1a07091180b74d7dab38eb10cc14",
+    "target_digest": "b7305015813664a7670cb5d5798b3f464bbec2637b3c117bf9f9fcbd2c580cf4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Silvia Rognone",
+      "Vincenzo Nicosia"
+    ],
+    "locator": "arXiv:2308.07880v1, § IV.F, pp. 13–14, paragraph beginning “Characterising clusters with maximal exit time at each fixed N”; the conjecture starts at the bottom of p. 13. See also the square clause following Eq. (7) on p. 14 and the first-exit convention in § IV.D, p. 9.",
+    "path": "README.md",
+    "prior_credit": "Rognone and Nicosia posed the conjecture in § IV.F. TrureTuring issue #20034 records a 121-vertex lattice-disk counterexample. The fixed Lean declaration D5.S3.StatisticalMechanics.RandomWalks.SquareClusterExitTimeRefutation.result proves the negation of the full conjecture.",
+    "revision": "2be9fcf66b2394a2c5777918116efccd14a2d797",
+    "sha256": "ad205d58a258bd263d5f93169693eac0d7aa1a07091180b74d7dab38eb10cc14"
+  },
+  "source_digest": "ad205d58a258bd263d5f93169693eac0d7aa1a07091180b74d7dab38eb10cc14",
+  "sources": {
+    "README.md": {
+      "sha256": "ad205d58a258bd263d5f93169693eac0d7aa1a07091180b74d7dab38eb10cc14"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Field\nimport Mathlib.Analysis.SpecificLimits.Normed\n\nopen Finset\nopen scoped Topology\n\n/-- Unit coordinate steps. -/\ndef squareClusterStep : Fin 4 → ℤ × ℤ := ![(1, 0), (-1, 0), (0, 1), (0, -1)]\n\n/-- The starting point plus the first `j` steps, truncated to the length of the word. -/\ndef squareClusterPosition (p : ℤ × ℤ) : {n : ℕ} → (Fin n → Fin 4) → ℕ → ℤ × ℤ\n  | 0, _, _ => p\n  | _ + 1, _, 0 => p\n  | _ + 1, w, j + 1 => squareClusterPosition (p + squareClusterStep (w 0)) (Fin.tail w) j\n\n/-- A word exits for the first time at its final position. -/\ndef squareClusterExits (S : Finset (ℤ × ℤ)) (p : ℤ × ℤ) {n : ℕ} (w : Fin n → Fin 4) : Prop :=\n  (∀ j : Fin n, squareClusterPosition p w j ∈ S) ∧ squareClusterPosition p w n ∉ S\n\n/-- The fraction of all length-`n` words whose first exit occurs at time `n`. -/\nnoncomputable def squareClusterExitProb (S : Finset (ℤ × ℤ)) (p : ℤ × ℤ) (n : ℕ) : ℝ := by\n  classical\n  exact ((univ.filter (squareClusterExits S p : (Fin n → Fin 4) → Prop)).card : ℝ) / 4 ^ n\n\n/-- Expected first exit time, defined from its exit distribution. -/\nnoncomputable def squareClusterExpectedExit (S : Finset (ℤ × ℤ)) (p : ℤ × ℤ) : ℝ :=\n  ∑' n : ℕ, (n : ℝ) * squareClusterExitProb S p n\n\n/-- Uniform mean over the starting vertices of the cluster. -/\nnoncomputable def squareClusterMeanExit (S : Finset (ℤ × ℤ)) : ℝ :=\n  (∑ p ∈ S, squareClusterExpectedExit S p) / S.card\n\n/-- Nearest-neighbour steps with both endpoints in the cluster. -/\ndef squareClusterAdjacent (S : Finset (ℤ × ℤ)) (p q : ℤ × ℤ) : Prop :=\n  p ∈ S ∧ q ∈ S ∧ ∃ d : Fin 4, q = p + squareClusterStep d\n\n/-- Any two cluster vertices can be joined by steps inside the cluster. -/\ndef squareClusterConnected (S : Finset (ℤ × ℤ)) : Prop :=\n  ∀ p ∈ S, ∀ q ∈ S, Relation.ReflTransGen (squareClusterAdjacent S) p q\n\n/-- The `m` by `m` square with coordinates from `0` to `m - 1`. -/\ndef squareClusterSquare (m : ℕ) : Finset (ℤ × ℤ) :=\n  ((range m) ×ˢ (range m)).image (fun p => ((p.1 : ℤ), (p.2 : ℤ)))\n\n/-- Squares maximize mean first exit time among connected clusters of the same size. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m → ∀ S : Finset (ℤ × ℤ),\n    S.card = m ^ 2 → squareClusterConnected S → squareClusterMeanExit S ≤ squareClusterMeanExit (squareClusterSquare m)\n",
+    "state": "preparing",
+    "target_digest": "b7305015813664a7670cb5d5798b3f464bbec2637b3c117bf9f9fcbd2c580cf4"
+  },
+  "target_id": "proposition"
+}
