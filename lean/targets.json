@@ -24,6 +24,30 @@
           "value": "这个猜想检验在相同点数下，轴对齐正方形的平均首次出界时间是否给出所有连通格点簇的最优上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive side length makes both clusters nonempty. The single-vertex case exits at time one. For an interior start the time-zero exit event is empty.",
+        "correspondence": {
+          "conclusion": "The competitor’s uniform mean first exit time is at most that of the reference square, with equality permitted.",
+          "correspondence": "The six anchored clauses match the frozen Lean definitions and universal comparison. The first exterior visit prose after Eq. (4), the worked first-step systems for Fig. 5, and the simulation procedure in section IV.G establish the operational stopping-time convention.",
+          "definitions": "The cluster is finite and connected by unit coordinate steps, the walk chooses its four neighbours uniformly, and the mean is the uniform average over starting vertices of the expected first exit.",
+          "hypotheses": "The side length is a positive integer and the competitor is a nearest-neighbour connected finite subset of the square lattice with that square cardinality.",
+          "reviewer": "site-review-TeteQzl_7G9TRpkSXgsFalHh9H2GXJ3v00l4S07JMcw",
+          "scope": "This audit concerns the square clause and the definitions it uses. The general fixed-size maximizer classification, line minimization, rectangle formula, and simple 4-cycle criterion are separate questions.",
+          "source_statement": "The square conjecture in arXiv:2308.07880v1 § IV.F pp. 13–14 concerns maximization of the mean exit time for clusters of equal size. The frozen wording quantifies this square clause at every positive square side length."
+        },
+        "dependencies": "The target uses Mathlib finite sums, finite sets, reachability, and real infinite sums. Its first-exit law comes from counting equally weighted direction words.",
+        "domains": "Square-lattice vertices are pairs of integers, clusters are finite sets, side lengths and time indices are natural numbers, and probabilities, expectations and means are real-valued.",
+        "evidence": {
+          "audit_sha256": "66879379aa9824768487fdd6fff331e77b1a638ee3dfc4331d51c97b69566995",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a0e96c94e41141f50f4678281a8e085629081985a9c99b55fb88fc03f80aa2df"
+        },
+        "nonvacuity": "Every positive side length gives an admissible square. A sufficiently long straight run forces exit from any finite cluster and yields a geometric tail bound for the stopping time.",
+        "preparer": "site-publication-2be9fcf66b2394a2c5777918116efccd14a2d797",
+        "reviewer": "site-review-TeteQzl_7G9TRpkSXgsFalHh9H2GXJ3v00l4S07JMcw",
+        "source_sha256": "ad205d58a258bd263d5f93169693eac0d7aa1a07091180b74d7dab38eb10cc14",
+        "target_digest": "b7305015813664a7670cb5d5798b3f464bbec2637b3c117bf9f9fcbd2c580cf4"
+      },
       "source": {
         "authors": [
           "Silvia Rognone",
@@ -35,7 +59,7 @@
         "revision": "2be9fcf66b2394a2c5777918116efccd14a2d797",
         "sha256": "ad205d58a258bd263d5f93169693eac0d7aa1a07091180b74d7dab38eb10cc14"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b7305015813664a7670cb5d5798b3f464bbec2637b3c117bf9f9fcbd2c580cf4"
     }
   }
