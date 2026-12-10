@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural zero case is excluded by 1 ≤ m. At m = 1 the product has a single vertex and every competing singleton has the same one-step exit time.",
+      "clause": "square-size",
+      "conclusion": "At each square size the reference shape on the right of the comparison is precisely the m-by-m square. Translation of the reference square preserves the walk and its mean.",
+      "definitions": "The product of the two Finset.range m sets, mapped coordinatewise to integers, is the displayed grid square with both coordinates between zero and m minus one.",
+      "dependencies": "Finset.range supplies the half-open intervals, the product forms ordered pairs, and the natural-to-integer embedding preserves the distinct grid coordinates.",
+      "hypotheses": "The guards require a positive side length, the prescribed cardinality, and nearest-neighbour connectedness. Their order matches the universal comparison for each admissible size.",
+      "nonvacuity": "For every allowed m the square itself is an admissible finite connected set with m squared vertices, so each size supplies an instance of the comparison.",
+      "quantifiers": "The universal side length ranges over natural numbers with 1 ≤ m, equivalent to the positive integers of the frozen statement. At each such m the quantifier covers every finite lattice set of cardinality m squared.",
+      "scope_and_credit": "The square clause of § IV.F in Rognone and Nicosia is read at every possible square size, with the explicit universal formulation recorded in TrureTuring issue #20034.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reflexive case joins a point to itself without a step, so a singleton is connected. A positive square cardinality keeps the empty set out of the target.",
+      "clause": "connected-cluster",
+      "conclusion": "The comparison therefore applies to the connected lattice clusters described in the manuscript, including clusters with holes whenever their vertices are joined internally.",
+      "definitions": "Finset over a pair of integers gives a finite subset of the square lattice. The adjacency predicate requires both vertices in the set and one of the four unit displacements.",
+      "dependencies": "The unit-step list and the endpoints-in-set checks feed Relation.ReflTransGen, which expresses the finite paths needed by nearest-neighbour connectedness.",
+      "hypotheses": "The connectedness hypothesis is an explicit premise of the comparison. Reflection and symmetry need no extra axioms because opposite unit vectors are included in the step list.",
+      "nonvacuity": "The lattice square is internally connected by horizontal and vertical segments. A cluster is allowed to have arbitrary finite shape subject to connectedness and cardinality.",
+      "quantifiers": "For each candidate set the connectivity predicate quantifies over both endpoints in the set and requires a finite chain of lattice steps inside that same set.",
+      "scope_and_credit": "Section II.A, p. 2, defines the infinite integer-coordinate square lattice and free clusters as maximal connected monochromatic subgraphs. Every finite connected set can be realized by colouring its vertices one colour and its exterior another, giving the geometric configuration used in section IV.F.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 there is one empty word of mass one before filtering. Its sole position is the start, so it records no exit at zero from an inside start.",
+      "clause": "walk-law",
+      "conclusion": "The exit-time mass is the count of the filtered direction words divided by four to the power n, which assigns the stated law to each possible first-exit time.",
+      "definitions": "The four symbols designate the four unit coordinate steps in Target line 8. The recursion in lines 11–14 accumulates the prefix displacements from the starting point.",
+      "dependencies": "The enumerated word finset and squareClusterExits define the numerator. The four-element direction alphabet and real denominator supply the transition probabilities.",
+      "hypotheses": "At every time the four nearest-neighbour transitions have equal conditional probability one quarter. Successive choices give each length-n direction word probability four to the power minus n.",
+      "nonvacuity": "All four moves remain possible at every lattice vertex. In particular a step reaching a vertex outside the set can contribute positive exit probability.",
+      "quantifiers": "For each starting point and each natural time n, the sample space consists of all functions from Fin n to Fin 4, giving every ordered direction word of length n.",
+      "scope_and_credit": "Section II.A, p. 2, specifies the four coordinate neighbours. Section IV.D, p. 9, states uniform one-quarter transition probabilities in the worked Fig. 5 first-step equations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A start inside S cannot exit at time zero. If the first move leaves S, the only earlier point is the starting point and the exit time equals one.",
+      "clause": "first-exit",
+      "conclusion": "Filtering on the first exterior visit and summing n times the corresponding probability mass computes the expectation of the manuscript stopping time.",
+      "definitions": "The predicate asserts that every earlier position is in S and the final position is outside S, which is the event that the first exterior visit occurs at time n.",
+      "dependencies": "Position supplies the prefixes and the exit predicate supplies the first-exit distribution. The real tsum in lines 26–27 is summable by the finite-span geometric bound.",
+      "hypotheses": "The displayed expectation is conditioned on p being the starting vertex. The cluster mean iterates over p in S, enforcing the interior-start condition in all uses in the target.",
+      "nonvacuity": "For a finite S choose K larger than its horizontal span. K consecutive eastward choices ensure exit from every start in S, giving a geometric bound by blocks and finite expectation.",
+      "quantifiers": "For each start in the cluster the exit time ranges over natural n from zero onward. In the word test Fin n quantifies exactly over all earlier indices 0 ≤ j < n.",
+      "scope_and_credit": "Section IV.D, p. 9, explicitly asks for the first visit to any vertex outside the cluster. Eq. (4) and the immediately following average over individual frontier hitting times differ from this operational convention. The worked Fig. 5 systems use only interior neighbours as continuation terms, confirming the first exterior visit for the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a singleton the start has full weight and exit is at the first move, so the formula gives one. Cardinality zero falls outside the comparison.",
+      "clause": "uniform-start-mean",
+      "conclusion": "The real quotient implements uniform averaging over starting vertices and gives the manuscript quantity tau on both sides of the proposed inequality.",
+      "definitions": "squareClusterExpectedExit is the sum over natural times of time times its first-exit probability. squareClusterMeanExit divides the sum of these expectations by the finite cardinality.",
+      "dependencies": "The exit-probability definition supplies the distribution, the real series gives the pointwise expectation, and the finite sum and cardinality give the uniform average.",
+      "hypotheses": "The m ≥ 1 and S.card = m squared premises make the cluster nonempty. The reference square also has m squared vertices, so both normalizing factors are positive.",
+      "nonvacuity": "Admissible square and competing cluster means are finite because their support is finite and their pointwise first-exit expectations are finite.",
+      "quantifiers": "For each admissible cluster the sum ranges over every starting vertex exactly once. Each summand is the conditional expected exit time for that vertex.",
+      "scope_and_credit": "Section IV.D, p. 9, gives the starting-vertex average and the computed 18/11 example. Section IV.G, p. 14, explicitly averages exit times over the vertices after simulating random walks from each vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The square itself gives equality for each admissible m. At m = 1 all eligible clusters are singletons, whose mean exit times equal one.",
+      "clause": "upper-bound",
+      "conclusion": "The symbol ≤ places the competing cluster on the left and the square on the right, expressing that the square is a maximizer while allowing ties.",
+      "definitions": "The comparison uses squareClusterMeanExit for both the candidate S and the reference square, applying the same averaging and stopping convention to both terms.",
+      "dependencies": "The final Lean comparison calls the same real-valued mean on S and squareClusterSquare m. The target definitions correspond textually to the pinned upstream claim after renaming.",
+      "hypotheses": "For the inequality to be required the side length is positive and the competing set has exactly the reference cardinality and is nearest-neighbour connected.",
+      "nonvacuity": "The admissible domain includes nonempty connected clusters at every square size. The pinned refutation uses a connected 121-vertex disk at m = 11.",
+      "quantifiers": "For every positive m the proposition quantifies over every connected S of size m squared. One such S with strictly larger mean gives a counterexample to the universal claim.",
+      "scope_and_credit": "The conjecture at the end of section IV.F, p. 13, and the square clause following Eq. (7), p. 14, propose this equal-cardinality maximum. The later negation is TrureTuring’s result under the declared revision. The general maximizer classification is a separate question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a0e96c94e41141f50f4678281a8e085629081985a9c99b55fb88fc03f80aa2df",
+  "repository": "lean4human/L4H-20261209-225404-951C-RognoneNicosiaSquareClusterExitTime",
+  "reviewer_operation": "site-review-TeteQzl_7G9TRpkSXgsFalHh9H2GXJ3v00l4S07JMcw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full v1 paper text confirms the infinite square lattice and free-cluster configurations in section II.A, p. 2, the uniform walk and first exterior visit in section IV.D, pp. 8–10, especially the prose after Eq. (4) and the worked Fig. 5 systems, and the explicit square-maximization conjecture in section IV.F, pp. 13–14, including the square clause after Eq. (7). Eq. (4) and the next displayed average over individual frontier hitting times conflict with the first exterior visit prose. The actual first-step systems set exterior continuation to zero and average over starting vertices, as does the target. Section IV.G likewise computes the mean by averaging simulations from each cluster vertex. The six anchored clauses cover every condition and the conclusion of the frozen square conjecture, including the positive side length, fixed square cardinality, connectivity and weak inequality.",
+  "source_digest": "ad205d58a258bd263d5f93169693eac0d7aa1a07091180b74d7dab38eb10cc14",
+  "target_id": "proposition"
+}
